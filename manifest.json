@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Coding Mentor",
+  "version": "1.0",
+  "description": "AI helper for coding problems",
+  
+  "permissions": [
+    "storage"
+  ],
+  
+  "host_permissions": [
+    "https://leetcode.com/*",
+    "https://www.geeksforgeeks.org/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  
+  "content_scripts": [
+    {
+      "matches": [
+        "https://leetcode.com/problems/*",
+        "https://www.geeksforgeeks.org/problems/*"
+      ],
+      "js": ["content/content.js"],
+       "css": ["content/content.css"]
+    }
+  ],
+  
+  "action": {
+    "default_popup": "popup/popup.html"
+  }
+}
